@@ -1,0 +1,184 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0f1115;
+  color: #e5e7eb;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ---------- Auth ---------- */
+.auth-wrapper {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.auth-card {
+  background: #1a1d24;
+  padding: 2.5rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 380px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+.auth-card h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.5rem;
+  color: #f3f4f6;
+}
+.tabs {
+  display: flex;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #262a33;
+}
+.tab-btn {
+  flex: 1;
+  padding: 0.6rem;
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+.tab-btn.active {
+  background: #4f46e5;
+  color: white;
+}
+.auth-form { display: flex; flex-direction: column; gap: 0.8rem; }
+.auth-form.hidden { display: none; }
+.auth-form input {
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #0f1115;
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+.auth-form input:focus { outline: none; border-color: #4f46e5; }
+.auth-form button[type="submit"] {
+  padding: 0.7rem;
+  border-radius: 8px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 0.3rem;
+}
+.auth-form button[type="submit"]:hover { background: #4338ca; }
+.error { color: #f87171; font-size: 0.85rem; min-height: 1.2em; }
+
+/* ---------- Chat layout ---------- */
+.chat-wrapper { display: flex; height: 100vh; }
+.sidebar {
+  width: 240px;
+  background: #16181d;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #23262e;
+}
+.sidebar-header {
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #23262e;
+  font-weight: 600;
+}
+.sidebar-header button {
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.room-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1rem 0.5rem;
+  color: #9ca3af;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+.room-list-header button {
+  background: #262a33;
+  border: none;
+  color: #e5e7eb;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+#room-list { list-style: none; padding: 0 0.5rem; overflow-y: auto; flex: 1; }
+#room-list li {
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #cbd5e1;
+  margin-bottom: 2px;
+}
+#room-list li:hover { background: #1f232b; }
+#room-list li.active { background: #4f46e5; color: white; }
+
+.chat-main { flex: 1; display: flex; flex-direction: column; }
+.chat-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #23262e;
+}
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.msg { max-width: 60%; }
+.msg .meta { font-size: 0.75rem; color: #6b7280; margin-bottom: 2px; }
+.msg .bubble {
+  background: #1f232b;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  display: inline-block;
+  word-wrap: break-word;
+}
+.msg.own .bubble { background: #4f46e5; }
+.msg .bubble img { max-width: 280px; border-radius: 8px; display: block; margin-top: 4px; }
+.msg .bubble a.file-link { color: #a5b4fc; text-decoration: underline; }
+
+.message-form {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #23262e;
+}
+.message-form input[type="text"] {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #333;
+  background: #16181d;
+  color: #e5e7eb;
+}
+.message-form input[type="text"]:focus { outline: none; border-color: #4f46e5; }
+.message-form button {
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+}
+#attach-btn { background: #262a33; }
+.file-preview {
+  padding: 0 1.5rem 0.8rem;
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+.file-preview.hidden { display: none; }
+.hidden { display: none !important; }

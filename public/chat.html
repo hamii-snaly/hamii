@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hamii</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="chat-wrapper">
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span id="my-username"></span>
+        <button id="logout-btn" title="Log out">⏻</button>
+      </div>
+      <div class="room-list-header">
+        <h3>Rooms</h3>
+        <button id="new-room-btn">+</button>
+      </div>
+      <ul id="room-list"></ul>
+    </aside>
+
+    <main class="chat-main">
+      <div class="chat-header">
+        <h2 id="current-room-name">general</h2>
+      </div>
+      <div class="messages" id="messages"></div>
+      <form id="message-form" class="message-form">
+        <input type="file" id="file-input" hidden accept="image/*,.pdf,.txt,.zip,.doc,.docx">
+        <button type="button" id="attach-btn" title="Attach file">📎</button>
+        <input type="text" id="message-input" placeholder="Type a message..." autocomplete="off">
+        <button type="submit">Send</button>
+      </form>
+      <div id="file-preview" class="file-preview hidden"></div>
+    </main>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
